@@ -58,7 +58,7 @@ The core runtime requires these fields on `context` when calling the default exp
 | `stdout`  | Yes                 | Writable stream for regular output.                                                                                                                  |
 | `stderr`  | Yes                 | Writable stream for errors and warnings.                                                                                                             |
 | `cwd`     | Recommended         | Repository working directory used for configuration and Git operations.                                                                              |
-| `env`     | Yes         | Environment passed to configuration loading and Git operations. Core fills in missing Git identity and non-interactive prompt values on this object. |
+| `env`     | Yes                 | Environment passed to configuration loading and Git operations. Core fills in missing Git identity and non-interactive prompt values on this object. |
 
 The declarations type the default export's context as already containing `branch` and `branches`. At runtime, core calculates those fields during the run, after calling `onInit`; do not rely on them inside `onInit`.
 
@@ -136,7 +136,7 @@ These are the main core options. Options supported by plugins can also be suppli
 | Configuration     | `extends`       | string or array of strings     | Loads shareable configurations in order.                                                                                                                      |
 | Plugin pipeline   | `plugins`       | array of plugin specifications | Used by `resolveConfig` when building plugins. The core-built default list contains the commit analyzer; it is not the wrapper's full default plugin profile. |
 | Execution         | `dryRun`        | `boolean`                      | Skips publishing side effects when true. Core does not choose dry-run automatically based on whether the run is in CI.                                        |
-| Execution         | `ci`            | `boolean`                      | Core does not check whether it runs in CI. Setting this to `false` sets `noCi: true` for callers and plugins that apply their own CI policy.                   |
+| Execution         | `ci`            | `boolean`                      | Core does not check whether it runs in CI. Setting this to `false` sets `noCi: true` for callers and plugins that apply their own CI policy.                  |
 | Execution         | `noCi`          | `true`                         | Set by core when `ci` is explicitly `false`; available to callers and plugins that apply their own CI policy.                                                 |
 | Plugin-specific   | Plugin-defined  | Varies                         | Additional option names are accepted and made available to the matching plugin.                                                                               |
 
