@@ -117,12 +117,12 @@ resolveConfig(
 For a setting defined at more than one level, the higher layer wins:
 
 1. Core defaults fill values not supplied elsewhere.
-2. Shareable configurations from `extends` are merged in order; later entries override earlier entries.
-3. `baseConfig` overrides values from shareable configurations.
+2. `baseConfig` overrides core defaults.
+3. Shareable configurations from `extends` are merged in order and override `baseConfig`; later entries override earlier entries.
 4. The discovered `release` configuration file overrides `baseConfig` and shareable configurations.
 5. `runtimeOptions` overrides all configuration sources.
 
-Core removes `null` and `undefined` values before applying defaults. The default repository URL comes from the package's `repository` field or the Git origin; default branches and tag format are applied when not configured.
+The `extends` setting is not merged across configuration layers. If the discovered release configuration file sets `extends`, it supersedes the `extends` value in `baseConfig`, so shareable configurations declared in `baseConfig` are ignored. Core removes `null` and `undefined` values before applying defaults. The default repository URL comes from the package's `repository` field or the Git origin; default branches and tag format are applied when not configured.
 
 #### Release options
 
