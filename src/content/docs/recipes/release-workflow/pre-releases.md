@@ -12,6 +12,8 @@ This example uses the **semantic-release** default configuration:
 
 ## Initial release
 
+For a new package on the **npm** registry, [set up trusted publishing](#first-publish-to-the-npm-registry) before pushing the first release commit.
+
 We'll start by making the first commit of the project, with the code for the initial release and the message `feat: initial commit`. When pushing that commit, on `master`/`main` **semantic-release** will release the version `1.0.0` and make it available on the default distribution channel which is the dist-tag `@latest` for npm.
 
 The Git history of the repository is:
@@ -19,6 +21,25 @@ The Git history of the repository is:
 ```
 * feat: initial commit # => v1.0.0 on @latest
 ```
+
+### First publish to the npm registry
+
+A new package needs a settings page on **npm** before you can register its CI workflow as a [trusted publisher](https://docs.npmjs.com/trusted-publishers/). You can create that page with [staged publishing](https://docs.npmjs.com/staged-publishing/) and let **semantic-release** publish the first release from CI.
+
+1. For the local staging step, use Node.js 22.14.0 or later and **npm** CLI 11.15.0 or later. Sign in with an account that can create the package and has two-factor authentication enabled. In an empty directory, create a `package.json` with your intended package name and a temporary version such as `0.0.0-bootstrap.0`. For a public package, stage it with an explicit tag for the temporary pre-release.
+
+   ```sh
+   npm stage publish --access public --tag bootstrap
+   ```
+
+   **npm** creates the package and its `0.0.0-stage` placeholder. Leave your temporary version in the staging queue while you set up CI.
+
+2. In the new package's settings on npmjs.com, register a workflow supported by both **npm** and your version of [`@semantic-release/npm`](https://github.com/semantic-release/npm#official-registry). Allow `npm publish` for the workflow. Also allow [`npm dist-tag`](https://docs.npmjs.com/trusted-publishers/#managing-dist-tags-with-trusted-publishing) if it promotes existing versions between channels. In CI, use the Node.js version required by your **semantic-release** version. On GitHub, set `repository.url` in the package you will publish to the GitHub repository running the release. The [**GitHub Actions** recipe](/recipes/ci-configurations/github-actions/) runs **semantic-release** on branch pushes with `contents: write` to create the Git tag and `id-token: write` to authenticate with **npm**.
+3. Back in your project, let CI run **semantic-release** after the tests pass on your [release branches](/usage/configuration#branches). Publish within two days of registering the trusted publisher. With the default configuration, a first `feat:` commit on `main` releases `1.0.0`.
+   To try a pre-release first, push `main` with a setup commit such as `chore: configure releases`. Configure the CI release job to run on pushes to both `alpha` and `main`. Create `alpha` from `main` and push the first `feat:` commit there to release `1.0.0-alpha.1`. Merge into `main` when the first stable release is ready.
+   To promote an existing version with `npm dist-tag` using trusted publishing, the npm CLI used by `@semantic-release/npm` in CI must be 11.21.0 or later on the 11.x line, or 12.2.0 or later.
+
+After the first CI release is published, reject the temporary `0.0.0-bootstrap.0` version in the package's staging queue.
 
 ## Working on a future release
 
