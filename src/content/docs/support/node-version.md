@@ -27,7 +27,7 @@ See [CI configuration](/usage/ci-configuration) and [CI configuration recipes](/
 $ npx -p node@v24 -c "npx semantic-release"
 ```
 
-**Note**: See [What is npx](/faq#what-is-npx) for more details.
+**Note**: See [What is npx](/support/faq#what-is-npx) for more details.
 
 ### Use `nvm`
 
