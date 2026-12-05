@@ -20,7 +20,7 @@ This removes the immediate connection between human emotions and version numbers
 - Integrate with your [continuous integration workflow](/recipes/release-workflow/#ci-configurations)
 - Avoid potential errors associated with manual releases
 - Support any [package managers and languages](/recipes/release-workflow/#package-managers-and-languages) via [plugins](/foundation/plugins)
-- Simple and reusable configuration via [shareable configurations](/usage/shareable-configurations)
+- Simple and reusable configuration via [shareable configurations](/foundation/shareable-configurations)
 - Support for [npm package provenance](https://github.com/semantic-release/npm#npm-provenance) that promotes increased supply-chain security via signed attestations on GitHub Actions
 
 ## How does it work?
