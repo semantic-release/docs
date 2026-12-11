@@ -59,17 +59,18 @@ For each new commit added to one of the release branches (for example: `master`,
 
 After running the tests, the command `semantic-release` will execute the following steps:
 
-| Step              | Description                                                                                                                     |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verify Conditions | Verify all the conditions to proceed with the release.                                                                          |
-| Get last release  | Obtain the commit corresponding to the last release by analyzing [Git tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging). |
-| Analyze commits   | Determine the type of release based on the commits added since the last release.                                                |
-| Verify release    | Verify the release conformity.                                                                                                  |
-| Generate notes    | Generate release notes for the commits added since the last release.                                                            |
-| Create Git tag    | Create a Git tag corresponding to the new release version.                                                                      |
-| Prepare           | Prepare the release.                                                                                                            |
-| Publish           | Publish the release.                                                                                                            |
-| Notify            | Notify of new releases or errors.                                                                                               |
+| Step                   | Description                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Verify Conditions      | Verify all the conditions to proceed with the release.                                                                          |
+| Get last release       | Obtain the commit corresponding to the last release by analyzing [Git tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging). |
+| Add Channel (Optional) | Associate the release with a distribution channel when needed.                                                                  |
+| Analyze commits        | Determine the type of release based on the commits added since the last release.                                                |
+| Verify release         | Verify the release conformity.                                                                                                  |
+| Generate notes         | Generate release notes for the commits added since the last release.                                                            |
+| Prepare                | Prepare the release.                                                                                                            |
+| Create Git tag         | Create a Git tag corresponding to the new release version.                                                                      |
+| Publish                | Publish the release.                                                                                                            |
+| Notify                 | Notify of new releases or errors.                                                                                               |
 
 ## Requirements
 
