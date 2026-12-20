@@ -741,4 +741,18 @@ Open a PR adding a new plugin to this page!
   }}
 />
 
+<PluginCard
+  name="semantic-release-paymos"
+  url="https://github.com/Paymos-labs/semantic-release-paymos"
+  description="Validate Paymos webhook conformance, secret hygiene, and release manifests before publishing."
+  steps={{
+    verifyConditions:
+      'Validate <a href="https://paymos.io/docs/webhooks/verify">Paymos</a> API/webhook configuration, scan configured paths for leaked credentials or legacy webhook headers, run webhook conformance vectors, and optionally check server clock skew.',
+    verifyRelease:
+      "Scan generated release notes to block releases that accidentally contain Paymos API keys, webhook secrets, or HMAC signatures.",
+    prepare:
+      "Optionally write a deterministic, redacted JSON release manifest with canonical asset and network metadata.",
+  }}
+/>
+
 </div>
