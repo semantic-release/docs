@@ -13,6 +13,8 @@ We recommend running **semantic-release** directly in the CI environment with [n
 npx semantic-release
 ```
 
+To publish from a local checkout, [`--no-ci`](/usage/configuration#ci) uses the Git and registry credentials available on your machine. To publish a new **npm** package from CI using a trusted publisher, follow the [first publish steps](/recipes/release-workflow/pre-releases/#first-publish-to-the-npm-registry).
+
 If you need to leverage plugins and/or presets that are not included in the base **semantic-release** package, you can include them as part of your `npx` command as well:
 
 ```sh
