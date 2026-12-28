@@ -12,6 +12,8 @@ This example uses the **semantic-release** default configuration:
 
 ## Initial release
 
+If this is a new package on the **npm** registry, follow the [first publish steps](/recipes/release-workflow/pre-releases/#first-publish-to-the-npm-registry) to set up trusted publishing.
+
 We'll start by making the first commit of the project, with the code for the initial release and the message `feat: initial commit` to `master` or `main`. When pushing that commit, **semantic-release** will release the version `1.0.0` and make it available on the default distribution channel which is the dist-tag `@latest` for npm.
 
 The Git history of the repository is:
